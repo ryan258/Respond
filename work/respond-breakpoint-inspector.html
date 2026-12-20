@@ -1,0 +1,182 @@
+<section id="respond-breakpoint-inspector" aria-labelledby="respond-inspector-title">
+  <header class="respond-header">
+    <div>
+      <p class="respond-name">Respond</p>
+      <h2 id="respond-inspector-title">Breakpoint inspector</h2>
+    </div>
+    <span class="respond-caption">Concept preview</span>
+  </header>
+
+  <div class="respond-content">
+    <div class="respond-preview">
+      <div class="respond-toolbar">
+        <h3 id="respond-width-label">Viewport width</h3>
+        <div class="respond-widths" role="group" aria-labelledby="respond-width-label">
+          <button type="button" data-width="619" aria-pressed="false">619 px</button>
+          <button type="button" data-width="620" aria-pressed="true">620 px</button>
+          <button type="button" data-width="621" aria-pressed="false">621 px</button>
+        </div>
+      </div>
+      <div class="respond-page" data-preview>
+        <div class="respond-page-caption"><code>test/test.html</code><span>Screen · 16 px default font</span></div>
+        <div class="respond-page-color" aria-hidden="true"></div>
+        <p class="respond-result" data-result aria-live="polite">620 px · Red wins at line 49</p>
+      </div>
+    </div>
+
+    <div class="respond-rules">
+      <h3><code>test/test.css</code></h3>
+      <ol class="respond-rule-list" aria-label="Background rules in source order">
+        <li data-rule data-color="yellow" data-min="300" data-line="32">
+          <span class="respond-rule-condition"><span class="respond-dot" aria-hidden="true"></span><code>min-width: 18.75em</code></span>
+          <span class="respond-rule-detail"><span>Line 32</span><span data-status>Overridden</span></span>
+        </li>
+        <li data-rule data-color="green" data-min="480" data-max="620" data-line="40">
+          <span class="respond-rule-condition"><span class="respond-dot" aria-hidden="true"></span><code>30em ≤ width ≤ 38.75em</code></span>
+          <span class="respond-rule-detail"><span>Line 40</span><span data-status>Overridden</span></span>
+        </li>
+        <li data-rule data-color="red" data-min="620" data-line="49" data-winner="true">
+          <span class="respond-rule-condition"><span class="respond-dot" aria-hidden="true"></span><code>min-width: 38.75em</code></span>
+          <span class="respond-rule-detail"><span>Line 49</span><span data-status>Wins</span></span>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  #respond-breakpoint-inspector {
+    color-scheme: light dark;
+    --respond-paper: light-dark(#fffdf8, #201e1b);
+    --respond-toolbar: light-dark(#f6f2e9, #2a2722);
+    --respond-highlight: light-dark(#ebf2ff, #28364f);
+    --respond-ink: light-dark(#23221f, #f5efe4);
+    --respond-secondary: light-dark(#59564f, #c3bcb0);
+    --respond-line: light-dark(#d7d0c3, #524c40);
+    --respond-focus: light-dark(#2355bb, #acc8ff);
+    color: var(--respond-ink);
+    background: var(--respond-paper);
+    border: 1px solid var(--respond-line);
+    border-radius: 16px;
+    font: 0.9375rem/1.4 system-ui, sans-serif;
+  }
+  #respond-breakpoint-inspector *, #respond-breakpoint-inspector *::before { box-sizing: border-box; }
+  #respond-breakpoint-inspector :is(p, h2, h3, ol) { margin: 0; }
+  #respond-breakpoint-inspector code { color: inherit; font: 0.875rem/1.4 ui-monospace, monospace; overflow-wrap: anywhere; }
+  #respond-breakpoint-inspector .respond-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    border-bottom: 1px solid var(--respond-line);
+    padding: 16px 20px;
+  }
+  #respond-breakpoint-inspector .respond-name { font-weight: 650; color: var(--respond-focus); }
+  #respond-breakpoint-inspector h2 { color: inherit; font-size: 1.375rem; font-weight: 650; }
+  #respond-breakpoint-inspector h3 { color: inherit; font-size: 0.9375rem; font-weight: 650; }
+  #respond-breakpoint-inspector .respond-caption { color: var(--respond-secondary); font-size: 0.8125rem; }
+  #respond-breakpoint-inspector .respond-content { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  #respond-breakpoint-inspector :is(.respond-preview, .respond-rules) { padding: 16px 20px 20px; min-width: 0; }
+  #respond-breakpoint-inspector .respond-rules { border-inline-start: 1px solid var(--respond-line); }
+  #respond-breakpoint-inspector .respond-toolbar { display: grid; gap: 8px; margin-bottom: 12px; }
+  #respond-breakpoint-inspector .respond-widths { display: flex; flex-wrap: wrap; gap: 6px; }
+  #respond-breakpoint-inspector button {
+    min-height: 44px;
+    padding: 6px 12px;
+    color: var(--respond-ink);
+    background: var(--respond-paper);
+    border: 1px solid var(--respond-line);
+    border-radius: 6px;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+  }
+  #respond-breakpoint-inspector button[aria-pressed="true"] { background: var(--respond-highlight); border-color: var(--respond-focus); }
+  #respond-breakpoint-inspector button:focus-visible { outline: 2px solid var(--respond-focus); outline-offset: 2px; }
+  #respond-breakpoint-inspector .respond-page { --respond-demo-color: red; border: 1px solid var(--respond-line); border-radius: 9px; overflow: hidden; }
+  #respond-breakpoint-inspector .respond-page-caption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px 12px;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: var(--respond-toolbar);
+    color: var(--respond-secondary);
+    font-size: 0.8125rem;
+  }
+  #respond-breakpoint-inspector .respond-page-color { min-height: 78px; background: var(--respond-demo-color); }
+  #respond-breakpoint-inspector .respond-result { padding: 8px 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  #respond-breakpoint-inspector .respond-rule-list { display: grid; gap: 2px; padding: 0; margin-top: 9px; list-style: none; }
+  #respond-breakpoint-inspector [data-rule] { padding: 8px; border-radius: 7px; }
+  #respond-breakpoint-inspector [data-winner="true"] { background: var(--respond-highlight); }
+  #respond-breakpoint-inspector .respond-rule-condition { display: flex; align-items: center; gap: 8px; }
+  #respond-breakpoint-inspector .respond-rule-detail {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2px 12px;
+    padding-inline-start: 18px;
+    color: var(--respond-secondary);
+    font-size: 0.8125rem;
+  }
+  #respond-breakpoint-inspector .respond-dot { flex: 0 0 10px; height: 10px; border-radius: 50%; background: var(--respond-rule-color); }
+  #respond-breakpoint-inspector [data-color="yellow"] { --respond-rule-color: yellow; }
+  #respond-breakpoint-inspector [data-color="green"] { --respond-rule-color: green; }
+  #respond-breakpoint-inspector [data-color="red"] { --respond-rule-color: red; }
+  @media (max-width: 560px) {
+    #respond-breakpoint-inspector .respond-content { grid-template-columns: minmax(0, 1fr); }
+    #respond-breakpoint-inspector .respond-rules { border-inline-start: 0; border-top: 1px solid var(--respond-line); }
+  }
+</style>
+
+<script>
+  (() => {
+    const inspector = document.getElementById('respond-breakpoint-inspector');
+    const buttons = Array.from(inspector.querySelectorAll('[data-width]'));
+    const rules = Array.from(inspector.querySelectorAll('[data-rule]'));
+    const preview = inspector.querySelector('[data-preview]');
+    const result = inspector.querySelector('[data-result]');
+
+    function showWidth(width) {
+      const matches = rules.filter(({ dataset }) => {
+        const minWidth = Number(dataset.min);
+        const maxWidth = Number(dataset.max ?? Infinity);
+        return width >= minWidth && width <= maxWidth;
+      });
+      const winner = matches[matches.length - 1];
+
+      for (const button of buttons) {
+        button.setAttribute('aria-pressed', String(Number(button.dataset.width) === width));
+      }
+
+      for (const rule of rules) {
+        const isWinner = rule === winner;
+        rule.dataset.winner = String(isWinner);
+        const status = isWinner ? 'Wins' : matches.includes(rule) ? 'Overridden' : 'Outside range';
+        rule.querySelector('[data-status]').textContent = status;
+      }
+
+      const color = winner.dataset.color;
+      preview.style.setProperty('--respond-demo-color', color);
+      const colorName = color[0].toUpperCase() + color.slice(1);
+      result.textContent = `${width} px · ${colorName} wins at line ${winner.dataset.line}`;
+    }
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const width = Number(button.dataset.width);
+        showWidth(width);
+        window.openai?.setWidgetState?.({ modelContent: { width } }).catch(() => {});
+      });
+    }
+
+    function restoreWidth(state) {
+      const width = state?.modelContent?.width;
+      showWidth(buttons.some(button => Number(button.dataset.width) === width) ? width : 620);
+    }
+
+    restoreWidth(window.openai?.widgetState);
+    window.addEventListener('openai:set_globals', event => restoreWidth(event.detail?.globals?.widgetState));
+  })();
+</script>
